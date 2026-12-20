@@ -1,0 +1,32 @@
+# Segredos — nunca subir para o GitHub
+.env
+.env.*
+!.env.example
+*.pem
+service-account*.json
+firebase-adminsdk*.json
+
+# Dados locais
+data/
+/tmp/wr-data/
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / frontend antigo
+node_modules/
+dist/
+.vite/
+
+# Plataforma / editor
+.emergent/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

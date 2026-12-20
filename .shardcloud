@@ -1,0 +1,7 @@
+DISPLAY_NAME=WR Contabilidade
+MEMORY=1024
+VERSION=3.13
+LANGUAGE=python
+CUSTOM_COMMAND=cd wr-contabilidade-main/backend && pip install -q -r requirements.txt && python -m uvicorn server:app --host 0.0.0.0 --port 80
+SUBDOMAIN=wrcontabilidade
+APPID=eb96870c-0399-4a8a-a696-169dab10756e

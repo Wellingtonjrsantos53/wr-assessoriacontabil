@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend/public/",
+      "rewrites": [
+        { "source": "/", "destination": "/wr/index.html" },
+        { "source": "/admin", "destination": "/admin/login.html" },
+        { "source": "/admin/login", "destination": "/admin/login.html" },
+        { "source": "/cliente", "destination": "/cliente/login.html" },
+        { "source": "/cliente/login", "destination": "/cliente/login.html" }
+      ]
+    },
+    "backend": {
+      "root": "backend/",
+      "runtime": "python",
+      "entrypoint": "vercel_app:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "typography": {
+    "font_family_heading": "Plus Jakarta Sans, sans-serif",
+    "font_family_body": "DM Sans, sans-serif",
+    "font_family_brand": "Segoe UI, Plus Jakarta Sans, sans-serif",
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headings": "font-bold tracking-tight text-white",
+      "body": "leading-relaxed text-[#dce3dd]",
+      "labels": "text-xs font-semibold uppercase tracking-[0.15em] text-[#e2b75f]"
+    }
+  },
+  "colors": {
+    "palette_reference": {
+      "ink": "#163330",
+      "muted": "#506762",
+      "deep": "#103b39",
+      "dark": "#092b29",
+      "gold": "#e2b75f",
+      "gold_hover": "#cfa34b",
+      "paper": "#f6f5f0",
+      "border": "#dce3dd",
+      "error_bg": "#3d1417",
+      "error_text": "#ff8b8b",
+      "error_border": "#7f1d1d"
+    },
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#092b29",
+        "on_bg": "#ffffff",
+        "on_bg_muted": "#a8bcba",
+        "roles": {
+          "link": "#e2b75f",
+          "link_hover": "#f5d38a",
+          "error": "#ff8b8b",
+          "success": "#6ee7b7"
+        }
+      },
+      {
+        "name": "login_card",
+        "kind": "solid",
+        "bg": "#103b39",
+        "on_bg": "#ffffff",
+        "on_bg_muted": "#b5c9c6",
+        "roles": {
+          "label": "#e2b75f",
+          "input_border": "#255350",
+          "input_focus_border": "#e2b75f",
+          "input_bg": "#0d2e2c",
+          "error_banner_bg": "#2a1215",
+          "error_banner_text": "#fca5a5"
+        }
+      },
+      {
+        "name": "admin_header",
+        "kind": "solid",
+        "bg": "#163330",
+        "on_bg": "#ffffff",
+        "on_bg_muted": "#a8bcba",
+        "roles": {
+          "badge_bg": "#092b29",
+          "badge_border": "#e2b75f",
+          "logout_btn_bg": "#103b39",
+          "logout_btn_hover": "#255350"
+        }
+      }
+    ],
+    "accent": "#e2b75f",
+    "on_accent": "#092b29"
+  },
+  "entry_surfaces": {
+    "/admin/login": "centered luxury accounting portal card — WR monogram gold square badge top, deep emerald panel, gold CTA button, return link bottom"
+  },
+  "visual_enhancers": {
+    "brand_monogram": "Square with deep dark emerald background (#092b29), 2px solid gold border (#e2b75f), bold gold serif/sans 'WR' text, rounded-xl shape",
+    "card_styling": "Background #103b39, 1px solid rgba(226, 183, 95, 0.25) with subtle gold ambient glow shadow-[0_12px_40px_rgba(0,0,0,0.45)], rounded-2xl",
+    "input_styling": "Background #0d2e2c, border 1px solid #255350, focus:border-[#e2b75f] focus:ring-1 focus:ring-[#e2b75f] text-white placeholder:text-[#506762] rounded-lg h-12 px-4 transition-colors",
+    "button_styling": "Primary CTA in rich gold #e2b75f with dark ink text #092b29, font-semibold tracking-wide hover:bg-[#cfa34b] active:scale-[0.98] transition-all rounded-lg h-12 shadow-md shadow-black/20"
+  },
+  "components_and_routes": {
+    "routes": [
+      {
+        "path": "/admin/login",
+        "component_file": "frontend/src/pages/AdminLogin.tsx",
+        "purpose": "Admin credentials gate for WR Contabilidade editing portal"
+      }
+    ],
+    "injected_controls": {
+      "admin_header_logout": "Logout button to be rendered in the header/top-bar of the existing admin content editor / tickets portal",
+      "return_link": "Link 'Voltar ao site' navigating back to '/' or marketing root"
+    }
+  },
+  "form_specifications": {
+    "credentials": {
+      "username_target": "WRacess",
+      "password_target": "user-specified"
+    },
+    "fields": [
+      {
+        "name": "username",
+        "label": "Usuário de Acesso",
+        "placeholder": "Digite seu usuário (ex: WRacess)",
+        "type": "text",
+        "test_id": "admin-login-username-input",
+        "required": true
+      },
+      {
+        "name": "password",
+        "label": "Senha de Acesso",
+        "placeholder": "Digite sua senha",
+        "type": "password",
+        "test_id": "admin-login-password-input",
+        "required": true
+      }
+    ],
+    "submit_button": {
+      "default_label": "Entrar no Painel",
+      "loading_label": "Validando acesso...",
+      "test_id": "admin-login-submit-button"
+    },
+    "error_state": {
+      "message": "Usuário ou senha inválidos",
+      "test_id": "admin-login-error-message",
+      "trigger": "Fails credential check (or backend 401)",
+      "visual": "Crimson banner (#2a1215) with 1px border (#7f1d1d), AlertCircle icon, high contrast light red text (#fca5a5)"
+    },
+    "return_link": {
+      "label": "← Voltar ao site institucional",
+      "target": "/",
+      "test_id": "admin-login-back-link"
+    },
+    "logout_button": {
+      "label": "Sair",
+      "test_id": "admin-logout-button",
+      "action": "Clears admin auth state/cookie and redirects to /admin/login"
+    }
+  },
+  "motion": {
+    "page_transition": "Subtle fade-in and upward slide (opacity 0 -> 1, y: 12 -> 0) on card mount using standard CSS or motion/react",
+    "interactions": "Smooth 150ms ease transitions on input focus, hover on gold button, and error message appearance"
+  },
+  "accessibility": {
+    "contrast_compliance": "All text tokens exceed APCA / WCAG AA 4.5:1 ratio against their specific surface background. Gold text on deep emerald reaches >5.5:1, white on emerald reaches >9:1, dark ink #092b29 on gold #e2b75f reaches >8:1.",
+    "keyboard_navigation": "Tab navigation order: Username -> Password -> Submit Button -> Back Link. Focus rings styled with gold highlight.",
+    "screen_reader": "Aria labels on form inputs, error message marked with role='alert'"
+  },
+  "image_urls": [],
+  "instructions_to_main_agent": [
+    "Implement the single login page at `frontend/src/pages/AdminLogin.tsx` and register `<Route path=\"/admin/login\" element={<AdminLogin />} />` in `frontend/src/App.tsx`.",
+    "Follow the exact WR Contabilidade luxury palette: deep dark emerald background (`#092b29`), card panel (`#103b39`), warm gold accents (`#e2b75f`), and white/light green typography.",
+    "Display the iconic 'WR' monogram badge centered at the top of the login card with gold 2px border and gold bold lettering.",
+    "Ensure the error banner explicitly displays 'Usuário ou senha inválidos' when authentication fails and has `data-testid=\"admin-login-error-message\"`.",
+    "Add a loading spinner / state on the submit button disabling multiple clicks while authenticating.",
+    "Ensure all interactive elements have their designated `data-testid` attributes as specified in `form_specifications`.",
+    "Provide a clean Logout button with `data-testid=\"admin-logout-button\"` for the admin header/panel that clears authentication and redirects back to `/admin/login`.",
+    "All copy must strictly remain in natural Brazilian Portuguese."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "design_tone": "Refined Brazilian accounting & corporate advisory — authoritative deep dark forest green paired with prestigious gold accents and clean typography.",
+    "avoid_slop": "Do not use standard generic purple/blue tech SaaS gradients. Stick faithfully to the provided WR Contabilidade branding CSS tokens (--ink, --deep, --dark, --gold, --paper).",
+    "buttons": "Pill or clean 8px rounded corners, solid gold with dark ink text on primary action.",
+    "responsive": "Responsive centered card layout, comfortable on mobile (p-6) and desktop (p-10)."
+  }
+}
